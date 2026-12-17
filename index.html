@@ -257,6 +257,50 @@ html,body{overflow-x:hidden}
 </style>
 <style>.timg{display:none;width:100%;max-height:300px;object-fit:cover;border-radius:14px;border:1px solid #6b5326;margin:0 0 14px}</style>
 <style>.timg2{display:none;width:100%;max-width:440px;margin:16px auto 12px}.tchips{margin:0 0 6px}.tchip{text-align:left}</style>
+<style>
+/* in-site booking (bkx) */
+.bkx{color:#f5f2eb;font-size:15px;line-height:1.5;max-width:860px;margin:0 auto}
+.bkx *{box-sizing:border-box}
+.bkx-price{text-align:center;color:#c9c9c9;font-size:14px;margin:0 0 8px}
+.bkx-panel{background:#141414;border:1px solid #3a3020;border-radius:14px;padding:16px;margin:12px 0}
+.bkx h3{font-size:16px;color:#f0d38d;margin:16px 0 8px;font-weight:700}
+.bkx h3:first-child{margin-top:0}
+.bkx-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0}
+.bkx-tab{border:1px solid #3a3020;background:#171717;color:#ddd;padding:9px 14px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.bkx-tab.on{background:var(--gold);color:#17130b;border-color:var(--gold)}
+.bkx-head{display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.bkx-head strong{font-size:18px;color:#f0d38d;text-transform:capitalize}
+.bkx-nav{min-width:44px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:inherit;font-size:20px;padding:4px 12px;border-radius:8px;cursor:pointer}
+.bkx-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.bkx-wd{text-align:center;color:#d9bd7a;font-size:12px;font-weight:700;padding:6px 0}
+.bkx-day{min-height:54px;border:1px solid #3a3020;border-radius:9px;background:#111;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 0;font:inherit;cursor:pointer}
+.bkx-day:disabled{opacity:.3;cursor:default}
+.bkx-day.sel{box-shadow:inset 0 0 0 2px #fff}
+.bkx-day .n{font-weight:700}
+.bkx-dots{height:9px}
+.bkx-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 1px}
+.bkx-dot.m{background:#2875cf}.bkx-dot.a{background:#e58a28}
+.bkx-day.ld{animation:bkxpulse 1.1s ease-in-out infinite;pointer-events:none}
+@keyframes bkxpulse{0%,100%{opacity:.35}50%{opacity:.8}}
+.bkx-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#ddd;margin:12px 0}
+.bkx-muted{color:#b9b9b9;font-size:13px}
+.bkx-slots{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.bkx-slot{background:#111;color:#fff;border:2px solid #3a3020;border-radius:8px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}
+.bkx-slot.m{border-color:#2875cf}.bkx-slot.a{border-color:#e58a28}
+.bkx-slot.m.on{background:#2875cf}.bkx-slot.a.on{background:#e58a28;color:#111}
+.bkx label{display:block;font-size:13px;color:#f0d38d;margin-bottom:12px}
+.bkx input{width:100%;padding:12px;border:1px solid #3a3020;border-radius:8px;background:#101010;color:#fff;margin-top:5px;font:inherit;font-size:16px}
+.bkx input:focus{outline:none;border-color:var(--gold)}
+.bkx-send{width:100%;padding:14px;border-radius:10px;border:0;background:linear-gradient(135deg,#f1d27a,#c9a03a);color:#111;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.bkx-send:disabled{opacity:.55;cursor:wait}
+.bkx-msg{min-height:20px;margin:10px 0;color:#f0d38d}
+.bkx-msg.ok{color:#76bd83}.bkx-msg.err{color:#ff9b91}
+.bkx-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.bkx-done{text-align:center;padding:26px 12px}
+.bkx-done .big{font-size:44px;color:#76bd83;line-height:1}
+.bkx-done p{margin:12px 0 18px;font-size:17px}
+@media(max-width:600px){.bkx-day{min-height:46px}.bkx-panel{padding:13px}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -583,7 +627,7 @@ window.addEventListener('load',function(){var _s=window.setLang;window.setLang=f
   <div style="text-align:center;margin-bottom:14px"><div class="eyebrow">GOBRO BOOKING</div>
   <h2 class="section-title" style="margin:6px 0" data-lv="Pieteikšanās tiešsaistē" data-ru="Онлайн-запись">Pieteikšanās tiešsaistē</h2>
   <p class="sub" style="margin:0" data-lv="Izvēlies datumu un laiku. Laiks tiek rezervēts pēc instruktora apstiprinājuma." data-ru="Выберите дату и время. Место закрепляется после подтверждения инструктором.">Izvēlies datumu un laiku. Laiks tiek rezervēts pēc instruktora apstiprinājuma.</p></div>
-  <iframe id="bkFrame" class="bk-frame" data-src="https://script.google.com/macros/s/AKfycbw1aPjlMAEwMZRyNnXzg9ScwafuaD3HAZHpW6T4N_Zt4FVjkNgKzoCYDuQ9vmplqFkR/exec" title="GoBro booking"></iframe>
+  <div id="bkx" class="bkx"></div>
  </div>
 </div>
 
@@ -874,18 +918,141 @@ sc.src=API+'?action=gallery&callback='+cb;document.head.appendChild(sc);
 })();
 </script>
 <script>
-function openBooking(){
- var u=document.getElementById('bkFrame').dataset.src;
- if(window.innerWidth<=760){window.open(u,'_blank');return;}
- var f=document.getElementById('bkFrame');if(!f.src)f.src=u;
- document.getElementById('bkModal').classList.add('open');document.body.style.overflow='hidden';
+(function(){
+var API='https://script.google.com/macros/s/AKfycbw1aPjlMAEwMZRyNnXzg9ScwafuaD3HAZHpW6T4N_Zt4FVjkNgKzoCYDuQ9vmplqFkR/exec';
+var TX={lv:{
+ s1:'1. Datums',s2:'2. Laiks',s3:'3. Tavi dati',all:'Visi',Manual:'Mehānika',Automatic:'Automāts',
+ pick:'Vispirms izvēlies datumu.',loading:'Ielādē brīvos laikus…',none:'Pašlaik nav brīvu laiku — raksti instruktoram.',
+ fail:'Neizdevās ielādēt. Pārbaudi internetu un mēģini vēlreiz.',name:'Vārds',phone:'Tālrunis',email:'E-pasts (nav obligāts)',notes:'Komentārs (nav obligāts)',
+ send:'Pieteikties',sending:'Sūtu…',fill:'Aizpildi vārdu un tālruni.',ok:'Pieteikums nosūtīts! Instruktors apstiprinās laiku.',
+ hint:'Laiks tiks rezervēts pēc instruktora apstiprinājuma.',err:'Neizdevās nosūtīt: ',close:'Aizvērt',loc:'lv-LV',
+ wd:['P','O','T','C','Pk','S','Sv'],min:'min',taken:'Šis laiks jau ir aizņemts vai nav pieejams. Izvēlies citu.',
+ net:'Savienojuma kļūda. Mēģini vēlreiz.'},
+ru:{
+ s1:'1. Дата',s2:'2. Время',s3:'3. Ваши данные',all:'Все',Manual:'Механика',Automatic:'Автомат',
+ pick:'Сначала выберите дату.',loading:'Загружаю свободные даты…',none:'Свободного времени пока нет — напишите инструктору.',
+ fail:'Не удалось загрузить. Проверьте интернет и попробуйте ещё раз.',name:'Имя',phone:'Телефон',email:'E-mail (необязательно)',notes:'Комментарий (необязательно)',
+ send:'Записаться',sending:'Отправляю…',fill:'Заполните имя и телефон.',ok:'Заявка отправлена! Инструктор подтвердит время.',
+ hint:'Время закрепится после подтверждения инструктором.',err:'Не удалось отправить: ',close:'Закрыть',loc:'ru-RU',
+ wd:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],min:'мин',taken:'Это время уже занято или недоступно. Выберите другое.',
+ net:'Ошибка соединения. Попробуйте ещё раз.'}};
+function L(){return document.documentElement.lang==='ru'?'ru':'lv'}
+function t(k){return TX[L()][k]}
+var pad=function(n){return String(n).padStart(2,'0')};
+var CL={Manual:'m',Automatic:'a'};
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function jsonp(params,ms){return new Promise(function(res,rej){
+ var cb='gb_bk_'+Date.now()+Math.floor(Math.random()*1e6),sc=document.createElement('script'),tm;
+ function done(){delete window[cb];sc.remove();clearTimeout(tm)}
+ tm=setTimeout(function(){done();rej(new Error('timeout'))},ms||25000);
+ window[cb]=function(d){done();res(d)};
+ sc.onerror=function(){done();rej(new Error('network'))};
+ var q=Object.assign({callback:cb},params);
+ sc.src=API+'?'+new URLSearchParams(q).toString();document.head.appendChild(sc)})}
+
+var data={available:[],occupied:[],price:45,duration:90,currency:'EUR'},have=false,busy=true,loadedAt=0;
+var view=new Date();view.setDate(1);var viewSet=false;
+var selDate='',sel=null,filt='all',status='',msg=null,finished=false;
+var form={name:'',phone:'',email:'',notes:'',website:''};
+try{var c=JSON.parse(localStorage.getItem('gb_pub2')||'null');if(c&&c.available){data=c;have=true;busy=false}}catch(e){}
+
+function free(){
+ var occ={};data.occupied.forEach(function(o){occ[o.date+'|'+o.time]=1});var now=Date.now();
+ return data.available.filter(function(s){return !occ[s.date+'|'+s.time]&&(filt==='all'||s.transmission===filt)&&new Date(s.date+'T'+s.time+':00').getTime()>now});
 }
-function closeBooking(){document.getElementById('bkModal').classList.remove('open');document.body.style.overflow='';}
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBooking();});
-document.getElementById('bkModal').addEventListener('click',function(e){if(e.target===this)closeBooking();});
+function fetchData(){
+ busy=true;if(isOpen())render();
+ return jsonp({action:'publicData',_:Date.now()}).then(function(d){
+  if(d&&d.available){data=d;have=true;loadedAt=Date.now();try{localStorage.setItem('gb_pub2',JSON.stringify(d))}catch(e){}
+   if(!viewSet){var f=free().map(function(s){return s.date}).sort()[0];if(f){var p=f.split('-');view=new Date(+p[0],+p[1]-1,1)}viewSet=true}}
+  busy=false;failed=false;if(isOpen())render();
+ }).catch(function(){busy=false;failed=!have;if(isOpen())render()});
+}
+var failed=false;
+function isOpen(){return document.getElementById('bkModal').classList.contains('open')}
+
+function render(){
+ var root=document.getElementById('bkx');if(!root)return;root.textContent='';
+ if(finished){
+  var d=el('div','bkx-panel bkx-done');d.appendChild(el('div','big','✓'));d.appendChild(el('p',null,t('ok')));
+  var b=el('button','bkx-send',t('close'));b.type='button';b.onclick=function(){closeBooking()};d.appendChild(b);root.appendChild(d);return;
+ }
+ root.appendChild(el('div','bkx-price',data.duration+' '+t('min')+' · '+data.price+' '+data.currency));
+ var p1=el('div','bkx-panel');
+ p1.appendChild(el('h3',null,t('s1')));
+ var tabs=el('div','bkx-tabs');
+ [['all',t('all')],['Manual',t('Manual')],['Automatic',t('Automatic')]].forEach(function(x){
+  var b=el('button','bkx-tab'+(filt===x[0]?' on':''),x[1]);b.type='button';
+  b.onclick=function(){filt=x[0];sel=null;render()};tabs.appendChild(b)});
+ p1.appendChild(tabs);
+ var head=el('div','bkx-head');
+ var pv=el('button','bkx-nav','‹');pv.type='button';pv.setAttribute('aria-label','prev');pv.onclick=function(){view=new Date(view.getFullYear(),view.getMonth()-1,1);render()};
+ var nx=el('button','bkx-nav','›');nx.type='button';nx.setAttribute('aria-label','next');nx.onclick=function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);render()};
+ head.appendChild(pv);head.appendChild(el('strong',null,view.toLocaleDateString(t('loc'),{month:'long',year:'numeric'})));head.appendChild(nx);p1.appendChild(head);
+ var cal=el('div','bkx-cal');t('wd').forEach(function(w){cal.appendChild(el('div','bkx-wd',w))});
+ var y=view.getFullYear(),m=view.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),by={},list=free();
+ list.forEach(function(s){(by[s.date]=by[s.date]||[]).push(s)});
+ for(var i=0;i<off;i++)cal.appendChild(el('div'));
+ var loadingEmpty=busy&&!have;
+ for(var d=1;d<=n;d++){(function(d){
+  var k=y+'-'+pad(m+1)+'-'+pad(d),has=by[k];
+  var b=el('button','bkx-day'+(selDate===k?' sel':'')+(loadingEmpty?' ld':''));b.type='button';b.disabled=!has;
+  b.appendChild(el('span','n',String(d)));
+  var dv=el('span','bkx-dots');if(has)['Manual','Automatic'].forEach(function(g){if(has.some(function(s){return s.transmission===g}))dv.appendChild(el('i','bkx-dot '+CL[g]))});
+  b.appendChild(dv);b.onclick=function(){selDate=k;sel=null;msg=null;render()};cal.appendChild(b)})(d)}
+ p1.appendChild(cal);
+ var leg=el('div','bkx-leg');
+ [['m','Manual'],['a','Automatic']].forEach(function(x){var sp=el('span');sp.appendChild(el('i','bkx-dot '+x[0]));sp.appendChild(document.createTextNode(' '+t(x[1])));leg.appendChild(sp)});
+ p1.appendChild(leg);
+ p1.appendChild(el('div','bkx-muted',busy&&!have?t('loading'):failed?t('fail'):(list.length?'':t('none'))));
+ p1.appendChild(el('h3',null,t('s2')));
+ p1.appendChild(el('div','bkx-muted',selDate?new Date(selDate+'T12:00:00').toLocaleDateString(t('loc'),{weekday:'long',day:'numeric',month:'long'}):t('pick')));
+ var slots=el('div','bkx-slots');
+ list.filter(function(s){return s.date===selDate}).sort(function(a,b){return a.time.localeCompare(b.time)||a.transmission.localeCompare(b.transmission)}).forEach(function(s){
+  var on=sel&&sel.date===s.date&&sel.time===s.time&&sel.transmission===s.transmission;
+  var b=el('button','bkx-slot '+CL[s.transmission]+(on?' on':''),s.time+' · '+t(s.transmission));b.type='button';
+  b.onclick=function(){sel=s;msg=null;render();var f=document.getElementById('bkxForm');if(f)f.scrollIntoView({behavior:'smooth',block:'nearest'})};slots.appendChild(b)});
+ p1.appendChild(slots);root.appendChild(p1);
+ if(sel){
+  var p2=el('div','bkx-panel');p2.id='bkxForm';p2.appendChild(el('h3',null,t('s3')));
+  p2.appendChild(el('div','bkx-muted',sel.date+' '+sel.time+' · '+t(sel.transmission)));
+  p2.appendChild(el('div',null,'')).style.height='10px';
+  [['name','name','text','name'],['phone','phone','tel','tel'],['email','email','email','email'],['notes','notes','text','off']].forEach(function(f){
+   var lb=el('label',null,t(f[1]));var inp=el('input');inp.type=f[2];inp.value=form[f[0]];inp.setAttribute('autocomplete',f[3]);inp.maxLength=f[0]==='notes'?200:60;
+   if(f[0]==='phone')inp.placeholder='+371 ...';
+   inp.oninput=function(){form[f[0]]=inp.value};lb.appendChild(inp);p2.appendChild(lb)});
+  var hp=el('input','bkx-hp');hp.tabIndex=-1;hp.setAttribute('autocomplete','off');hp.setAttribute('aria-hidden','true');hp.oninput=function(){form.website=hp.value};p2.appendChild(hp);
+  var sb=el('button','bkx-send',status==='sending'?t('sending'):t('send'));sb.type='button';sb.disabled=status==='sending';sb.onclick=submit;p2.appendChild(sb);
+  p2.appendChild(el('div','bkx-msg'+(msg?' '+msg.c:''),msg?msg.t:''));
+  p2.appendChild(el('div','bkx-muted',t('hint')));
+  root.appendChild(p2);
+ }
+}
+function submit(){
+ var nm=form.name.trim(),ph=form.phone.trim();
+ if(!sel||!nm||!ph){msg={c:'err',t:t('fill')};render();return}
+ status='sending';msg=null;render();
+ jsonp({action:'submitBooking',name:nm,phone:ph,email:form.email.trim(),notes:form.notes.trim(),date:sel.date,time:sel.time,transmission:sel.transmission,website:form.website},30000).then(function(r){
+  status='';
+  if(r&&r.success){finished=true;sel=null;form={name:'',phone:'',email:'',notes:'',website:''};render();fetchData()}
+  else{var mm=String((r&&r.message)||'');msg={c:'err',t:/not available|already booked/i.test(mm)?t('taken'):t('err')+mm};render();if(/not available|already booked/i.test(mm))fetchData()}
+ }).catch(function(){status='';msg={c:'err',t:t('net')};render()});
+}
+window.openBooking=function(){
+ finished=false;status='';msg=null;
+ document.getElementById('bkModal').classList.add('open');document.body.style.overflow='hidden';
+ render();if(!loadedAt||Date.now()-loadedAt>60000)fetchData();
+};
+window.closeBooking=function(){document.getElementById('bkModal').classList.remove('open');document.body.style.overflow=''};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBooking()});
+document.getElementById('bkModal').addEventListener('click',function(e){if(e.target===this)closeBooking()});
+window.addEventListener('load',function(){
+ var _s=window.__bkPrevSetLang=window.setLang;
+ window.setLang=function(l){_s(l);if(isOpen())render()};
+ setTimeout(fetchData,800);
+});
+})();
 </script>
-<script>
-window.addEventListener('load',function(){setTimeout(function(){try{fetch(document.getElementById('bkFrame').dataset.src+'?action=reviews',{mode:'no-cors',cache:'no-store'}).catch(function(){})}catch(e){}},1500)});
-</script>
+
 <a class="wa-float" href="https://wa.me/37127020007" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="wa-btn"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9a12.5 12.5 0 0 0 5.600 1.400C23 28.500 28.600 22.900 28.600 16 28.600 8.600 23 3 16 3zm0 22.600c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.400 1.100 1.200-4.300-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.400 9.800 10.100 5.200 16 5.200s10.600 4.600 10.600 10.300S21.800 25.600 16 25.600zm5.800-7.600c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7l.5-.6c.1-.2.200-.3.300-.5.100-.2 0-.4 0-.6l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.100-1.200 2.800s1.200 3.200 1.400 3.400c.2.200 2.400 3.700 5.800 5.100 3.400 1.400 3.400.9 4 .9.600-.1 1.900-.8 2.200-1.600.3-.8.300-1.400.2-1.600-.1-.1-.3-.2-.6-.4z"/></svg></span><span class="wa-tip" data-lv="Raksti man" data-ru="Написать мне">Написать мне</span></a>
 </body></html>
