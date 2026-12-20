@@ -301,6 +301,32 @@ html,body{overflow-x:hidden}
 .bkx-done p{margin:12px 0 18px;font-size:17px}
 @media(max-width:600px){.bkx-day{min-height:46px}.bkx-panel{padding:13px}}
 </style>
+<style>
+/* driving menu (dm) */
+.dm-modal{display:none;position:fixed;inset:0;z-index:2100;background:rgba(0,0,0,.86);overflow:auto;padding:24px 12px;overscroll-behavior:contain}
+.dm-modal.open{display:block}
+.dm-box{position:relative;max-width:1000px;margin:0 auto;background:#0b0b0b;border:1px solid #5a4727;border-radius:18px;padding:26px 18px 20px}
+.dm-box.nar{max-width:860px}
+.dm-x{position:absolute;right:12px;top:10px;width:38px;height:38px;border-radius:50%;border:1px solid #6b5326;background:#141414;color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.dm-h{margin:0 40px 6px 0;font-size:26px}.dm-sub{margin:0 0 18px;color:#d2d2d2}
+.dm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dm-card{background:#141414;border:1px solid #343434;border-radius:15px;overflow:hidden;cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit;transition:.15s}
+.dm-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.dm-ph{height:170px;position:relative;background:linear-gradient(135deg,#222,#111);overflow:hidden}
+.dm-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.dm-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0008,transparent 45%)}
+.dm-n{position:absolute;left:12px;top:8px;font-size:44px;font-weight:900;color:var(--gold);line-height:1;text-shadow:0 2px 10px #000;z-index:1}
+.dm-play{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:#e8bd58e6;z-index:1}
+.dm-play:after{content:"";position:absolute;left:17px;top:12px;border-left:15px solid #111;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.dm-b{padding:14px 16px 16px}.dm-b h3{margin:0 0 6px;font-size:19px}.dm-b p{margin:0 0 10px;color:#bdbdbd;font-size:14px;line-height:1.45}
+.dm-w{color:var(--gold);font-weight:700;font-size:14px}
+.dm-hd{display:flex;align-items:center;gap:14px;margin:0 44px 14px 0}.dm-hd .n{font-size:46px;font-weight:900;color:var(--gold);line-height:1}.dm-hd h3{margin:0;font-size:22px}.dm-hd small{color:#bbb}
+.dm-vid{aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.dm-vid iframe{width:100%;height:100%;border:0;display:block}
+.dm-say{margin-top:14px;padding:12px 14px;border:1px dashed #7a612d;border-radius:10px;color:#f0d38d}
+.dm-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.dm-nav button{background:#141414;color:#fff;border:1px solid #6b5326;border-radius:9px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:760px){.dm-grid{grid-template-columns:1fr 1fr}.dm-ph{height:115px}.dm-n{font-size:34px}.dm-h{font-size:22px}.dm-b{padding:11px 12px 13px}.dm-b h3{font-size:16px}.dm-b p{display:none}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -442,6 +468,65 @@ html,body{overflow-x:hidden}
 <button type="button" class="btn primary" id="tqopen" data-lv="Atvērt jautājumus" data-ru="Открыть вопросы">Atvērt jautājumus</button>
 </div>
 </section>
+<section class="wrap tech" id="drivemenu">
+<div class="tbanner">
+<span class="tbicon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c-9 0-16 7-16 16 0 12 16 32 16 32s16-20 16-32c0-9-7-16-16-16z"/><circle cx="32" cy="22" r="6"/></svg></span>
+<div class="tbtxt"><h2 data-lv="Izvēlies braukšanas vietu" data-ru="Выбери место вождения">Izvēlies braukšanas vietu</h2>
+<p data-lv="Noskaties video no vietām, kur varam trenēties. Nodarbībā nosauc numurus, ko vēlies izbraukt." data-ru="Посмотри видео мест, где мы можем потренироваться. На занятии назови номера, которые хочешь проехать.">Noskaties video no vietām, kur varam trenēties. Nodarbībā nosauc numurus, ko vēlies izbraukt.</p></div>
+<button type="button" class="btn primary" id="dmopen" data-lv="Skatīt vietas" data-ru="Смотреть места">Skatīt vietas</button>
+</div>
+</section>
+<div class="dm-modal" id="dmlist" aria-hidden="true"><div class="dm-box"><button class="dm-x" id="dmlx" aria-label="Close">×</button>
+<h2 class="dm-h" id="dmlh"></h2><p class="dm-sub" id="dmls"></p><div class="dm-grid" id="dmgrid"></div></div></div>
+<div class="dm-modal" id="dmview" aria-hidden="true"><div class="dm-box nar"><button class="dm-x" id="dmvx" aria-label="Close">×</button>
+<div class="dm-hd"><div class="n" id="dmvn"></div><div><h3 id="dmvt"></h3><small id="dmvs"></small></div></div>
+<div class="dm-vid" id="dmvid"></div><div class="dm-say" id="dmsay"></div>
+<div class="dm-nav"><button type="button" id="dmprev"></button><button type="button" id="dmnext"></button></div></div></div>
+<script>
+(function(){
+/* Чтобы добавить место: новая строка в P. id = код видео с YouTube (после youtu.be/) */
+var P=[
+ {id:'PZe8FDYdCGY',t:{lv:'Dzirnavu iela',ru:'Dzirnavu iela'},s:{lv:'Kreisais pagrieziens',ru:'Левый поворот'},d:{lv:'Kreisais pagrieziens krustojumā: novērošana, signāls, prioritāte.',ru:'Левый поворот на перекрёстке: наблюдение, сигнал, приоритет.'}}
+];
+var TX={lv:{h:'Braukšanas vietas',s:'Noskaties video un atceries numurus. Nodarbībā pasaki: «Gribu izbraukt vietas 1, 3 un 5».',say:'Patīk šī vieta? Nodarbībā pasaki: «Gribu izbraukt vietu nr. ',prev:'← Iepriekšējā',next:'Nākamā →',w:'▶ Skatīties video'},
+ru:{h:'Места для вождения',s:'Посмотри видео и запомни номера. На занятии скажи: «Хочу проехать места 1, 3 и 5».',say:'Нравится это место? На занятии скажи: «Хочу проехать место номер ',prev:'← Предыдущее',next:'Следующее →',w:'▶ Смотреть видео'}};
+var cur=0;
+function L(){return document.documentElement.lang==='ru'?'ru':'lv'}
+function $(i){return document.getElementById(i)}
+function lock(on){document.body.style.overflow=on?'hidden':'';document.documentElement.style.overflow=on?'hidden':''}
+function anyOpen(){return $('dmlist').classList.contains('open')||$('dmview').classList.contains('open')||document.getElementById('bkModal').classList.contains('open')}
+function open(m){m.classList.add('open');m.setAttribute('aria-hidden','false');lock(true)}
+function close(m){m.classList.remove('open');m.setAttribute('aria-hidden','true');if(m.id==='dmview')$('dmvid').textContent='';if(!anyOpen())lock(false)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function renderList(){
+ var l=L(),g=$('dmgrid');$('dmlh').textContent=TX[l].h;$('dmls').textContent=TX[l].s;g.textContent='';
+ P.forEach(function(p,i){
+  var c=el('button','dm-card');c.type='button';
+  var ph=el('div','dm-ph');var im=document.createElement('img');im.loading='lazy';im.alt='';im.src='https://i.ytimg.com/vi/'+p.id+'/hqdefault.jpg';im.onerror=function(){im.remove()};ph.appendChild(im);
+  ph.appendChild(el('div','dm-n',String(i+1)));ph.appendChild(el('div','dm-play'));c.appendChild(ph);
+  var b=el('div','dm-b');b.appendChild(el('h3',null,p.t[l]));b.appendChild(el('p',null,p.d[l]));b.appendChild(el('span','dm-w',TX[l].w));c.appendChild(b);
+  c.onclick=function(){show(i)};g.appendChild(c)});
+}
+function show(i){
+ cur=i;var p=P[i],l=L();
+ $('dmvn').textContent=i+1;$('dmvt').textContent=p.t[l];$('dmvs').textContent=p.s[l];
+ $('dmsay').textContent=TX[l].say+(i+1)+'».';
+ $('dmprev').textContent=TX[l].prev;$('dmnext').textContent=TX[l].next;
+ $('dmprev').style.visibility=i>0?'visible':'hidden';$('dmnext').style.visibility=i<P.length-1?'visible':'hidden';
+ var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+p.id+'?rel=0&playsinline=1';
+ f.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=p.t[l];
+ $('dmvid').textContent='';$('dmvid').appendChild(f);open($('dmview'));
+}
+$('dmopen').onclick=function(){renderList();open($('dmlist'))};
+$('dmlx').onclick=function(){close($('dmlist'))};
+$('dmvx').onclick=function(){close($('dmview'))};
+$('dmprev').onclick=function(){if(cur>0)show(cur-1)};
+$('dmnext').onclick=function(){if(cur<P.length-1)show(cur+1)};
+['dmlist','dmview'].forEach(function(id){$(id).addEventListener('click',function(e){if(e.target===this)close(this)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('dmview').classList.contains('open'))close($('dmview'));else if($('dmlist').classList.contains('open'))close($('dmlist'))}});
+window.addEventListener('load',function(){var _s=window.setLang;window.setLang=function(l){_s(l);if($('dmlist').classList.contains('open'))renderList();if($('dmview').classList.contains('open'))show(cur)}});
+})();
+</script>
 <div class="tmodal tq-list" id="tqmodal" aria-hidden="true"><div class="tbox twide"><button class="tclose" id="tqclose" aria-label="Close">×</button>
 <h2 class="tqh" data-lv="Tehniskie jautājumi pirms CSDD braukšanas eksāmena" data-ru="Технические вопросы перед экзаменом по вождению CSDD">Tehniskie jautājumi pirms CSDD braukšanas eksāmena</h2>
 <p class="sub" data-lv="Vienu no šiem jautājumiem inspektors var uzdot pirms eksāmena. Spied uz kartītes — atvērsies skaidrojums." data-ru="Один из этих вопросов инспектор может задать перед экзаменом. Нажми на карточку — откроется объяснение.">Vienu no šiem jautājumiem inspektors var uzdot pirms eksāmena. Spied uz kartītes — atvērsies skaidrojums.</p>
