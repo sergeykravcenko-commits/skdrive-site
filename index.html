@@ -1004,11 +1004,12 @@ window[cb]=function(list){
   const hs=Array.isArray(list)?list.filter(x=>x.type==='hero').sort((a,b)=>b.sort-a.sort):[];
   if(hs.length){const hi=document.querySelector('.hero2-photo');if(hi&&hs[0].url){const pre=new Image();pre.onload=function(){hi.src=hs[0].url};pre.src=hs[0].url}}
   const g=document.getElementById('studentGallery');if(!g||!Array.isArray(list))return;
-  list.filter(x=>x.type==='students').sort((a,b)=>b.sort-a.sort).forEach(x=>{
+  g.style.overflowAnchor='none';list.filter(x=>x.type==='students').sort((a,b)=>a.sort-b.sort).forEach(x=>{
    const a=document.createElement('article');a.className='gallery-card';
    const im=document.createElement('img');im.src=x.url;im.loading='lazy';im.alt='GoBro — audzēkņi / ученики';a.appendChild(im);
    g.insertBefore(a,g.firstChild);
   });
+  g.scrollLeft=0;setTimeout(function(){g.scrollLeft=0},400);
  }finally{delete window[cb];sc.remove()}
 };
 sc.src=API+'?action=gallery&callback='+cb;document.head.appendChild(sc);
