@@ -484,10 +484,19 @@ html,body{overflow-x:hidden}
 <div class="dm-nav"><button type="button" id="dmprev"></button><button type="button" id="dmnext"></button></div></div></div>
 <script>
 (function(){
-/* Чтобы добавить место: новая строка в P. id = код видео с YouTube (после youtu.be/) */
-var P=[
- {id:'PZe8FDYdCGY',t:{lv:'Dzirnavu iela',ru:'Dzirnavu iela'},s:{lv:'Kreisais pagrieziens',ru:'Левый поворот'},d:{lv:'Kreisais pagrieziens krustojumā: novērošana, signāls, prioritāte.',ru:'Левый поворот на перекрёстке: наблюдение, сигнал, приоритет.'}}
-];
+var API='https://script.google.com/macros/s/AKfycbw1aPjlMAEwMZRyNnXzg9ScwafuaD3HAZHpW6T4N_Zt4FVjkNgKzoCYDuQ9vmplqFkR/exec';
+/* Места берутся из Google-таблицы (вкладка Places). Добавляются и удаляются в админке: «Места вождения». */
+var P=[];
+try{var cp=JSON.parse(localStorage.getItem('gb_places')||'null');if(cp&&cp.length)P=cp}catch(e){}
+function applyVis(){var s=document.getElementById('drivemenu');if(s)s.style.display=P.length?'':'none'}
+function loadPlaces(){
+ var cb='gb_pl_'+Date.now(),sc=document.createElement('script'),done=false;
+ function fin(){done=true;delete window[cb];sc.remove()}
+ var tm=setTimeout(function(){if(!done)fin()},20000);
+ window[cb]=function(d){clearTimeout(tm);fin();if(d&&d.places){P=d.places;try{localStorage.setItem('gb_places',JSON.stringify(P))}catch(e){}applyVis();if($('dmlist').classList.contains('open'))renderList()}};
+ sc.onerror=function(){clearTimeout(tm);fin()};
+ sc.src=API+'?action=places&callback='+cb+'&_='+Date.now();document.head.appendChild(sc);
+}
 var TX={lv:{h:'Braukšanas vietas',s:'Noskaties video un atceries numurus. Nodarbībā pasaki: «Gribu izbraukt vietas 1, 3 un 5».',say:'Patīk šī vieta? Nodarbībā pasaki: «Gribu izbraukt vietu nr. ',prev:'← Iepriekšējā',next:'Nākamā →',w:'▶ Skatīties video'},
 ru:{h:'Места для вождения',s:'Посмотри видео и запомни номера. На занятии скажи: «Хочу проехать места 1, 3 и 5».',say:'Нравится это место? На занятии скажи: «Хочу проехать место номер ',prev:'← Предыдущее',next:'Следующее →',w:'▶ Смотреть видео'}};
 var cur=0;
@@ -508,7 +517,7 @@ function renderList(){
   c.onclick=function(){show(i)};g.appendChild(c)});
 }
 function show(i){
- cur=i;var p=P[i],l=L();
+ cur=i;var p=P[i],l=L();if(window.gbTrack)gbTrack('place_view:'+(i+1));
  $('dmvn').textContent=i+1;$('dmvt').textContent=p.t[l];$('dmvs').textContent=p.s[l];
  $('dmsay').textContent=TX[l].say+(i+1)+'».';
  $('dmprev').textContent=TX[l].prev;$('dmnext').textContent=TX[l].next;
@@ -524,7 +533,8 @@ $('dmprev').onclick=function(){if(cur>0)show(cur-1)};
 $('dmnext').onclick=function(){if(cur<P.length-1)show(cur+1)};
 ['dmlist','dmview'].forEach(function(id){$(id).addEventListener('click',function(e){if(e.target===this)close(this)})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('dmview').classList.contains('open'))close($('dmview'));else if($('dmlist').classList.contains('open'))close($('dmlist'))}});
-window.addEventListener('load',function(){var _s=window.setLang;window.setLang=function(l){_s(l);if($('dmlist').classList.contains('open'))renderList();if($('dmview').classList.contains('open'))show(cur)}});
+applyVis();
+window.addEventListener('load',function(){setTimeout(loadPlaces,900);var _s=window.setLang;window.setLang=function(l){_s(l);if($('dmlist').classList.contains('open'))renderList();if($('dmview').classList.contains('open'))show(cur)}});
 })();
 </script>
 <div class="tmodal tq-list" id="tqmodal" aria-hidden="true"><div class="tbox twide"><button class="tclose" id="tqclose" aria-label="Close">×</button>
@@ -991,6 +1001,8 @@ const API='https://script.google.com/macros/s/AKfycbw1aPjlMAEwMZRyNnXzg9ScwafuaD
 const cb='gb_gal_'+Date.now(),sc=document.createElement('script');
 window[cb]=function(list){
  try{
+  const hs=Array.isArray(list)?list.filter(x=>x.type==='hero').sort((a,b)=>b.sort-a.sort):[];
+  if(hs.length){const hi=document.querySelector('.hero2-photo');if(hi&&hs[0].url){const pre=new Image();pre.onload=function(){hi.src=hs[0].url};pre.src=hs[0].url}}
   const g=document.getElementById('studentGallery');if(!g||!Array.isArray(list))return;
   list.filter(x=>x.type==='students').sort((a,b)=>b.sort-a.sort).forEach(x=>{
    const a=document.createElement('article');a.className='gallery-card';
@@ -1119,7 +1131,7 @@ function submit(){
  status='sending';msg=null;render();
  jsonp({action:'submitBooking',name:nm,phone:ph,email:form.email.trim(),notes:form.notes.trim(),date:sel.date,time:sel.time,transmission:sel.transmission,website:form.website},30000).then(function(r){
   status='';
-  if(r&&r.success){finished=true;sel=null;form={name:'',phone:'',email:'',notes:'',website:''};render();fetchData()}
+  if(r&&r.success){if(window.gbTrack)gbTrack('book_submit');finished=true;sel=null;form={name:'',phone:'',email:'',notes:'',website:''};render();fetchData()}
   else{var mm=String((r&&r.message)||'');msg={c:'err',t:/not available|already booked/i.test(mm)?t('taken'):t('err')+mm};render();if(/not available|already booked/i.test(mm))fetchData()}
  }).catch(function(){status='';msg={c:'err',t:t('net')};render()});
 }
@@ -1140,4 +1152,29 @@ window.addEventListener('load',function(){
 </script>
 
 <a class="wa-float" href="https://wa.me/37127020007" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="wa-btn"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9a12.5 12.5 0 0 0 5.600 1.400C23 28.500 28.600 22.900 28.600 16 28.600 8.600 23 3 16 3zm0 22.600c-1.800 0-3.600-.5-5.100-1.400l-.4-.2-4.400 1.100 1.200-4.300-.3-.4a10.200 10.200 0 0 1-1.600-5.500C5.400 9.800 10.100 5.200 16 5.200s10.600 4.600 10.600 10.300S21.800 25.600 16 25.600zm5.800-7.600c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7l.5-.6c.1-.2.200-.3.300-.5.100-.2 0-.4 0-.6l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.100-.9.400-.3.300-1.200 1.100-1.200 2.800s1.200 3.200 1.400 3.400c.2.200 2.400 3.700 5.800 5.100 3.400 1.400 3.400.9 4 .9.600-.1 1.900-.8 2.200-1.600.3-.8.300-1.400.2-1.600-.1-.1-.3-.2-.6-.4z"/></svg></span><span class="wa-tip" data-lv="Raksti man" data-ru="Написать мне">Написать мне</span></a>
+<script>
+/* Анонимная статистика: только название события, без cookies и меток на устройстве. Отключить на своём устройстве: gobro.lv/?nostats */
+(function(){
+var API='https://script.google.com/macros/s/AKfycbw1aPjlMAEwMZRyNnXzg9ScwafuaD3HAZHpW6T4N_Zt4FVjkNgKzoCYDuQ9vmplqFkR/exec';
+var sent=0,off=false;
+try{if(/[?&]nostats\b/.test(location.search))localStorage.setItem('gb_nostats','1');if(/[?&]stats\b/.test(location.search))localStorage.removeItem('gb_nostats');if(localStorage.getItem('gb_nostats'))off=true}catch(e){}
+if(!/(^|\.)gobro\.lv$/.test(location.hostname))off=true;
+if(navigator.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))off=true;
+window.gbTrack=function(name){
+ if(off||sent>=40)return;sent++;
+ try{fetch(API+'?action=track&e='+encodeURIComponent(name)+'&_='+Date.now(),{mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){})}catch(e){}
+};
+window.addEventListener('load',function(){setTimeout(function(){gbTrack('visit')},1500)});
+document.addEventListener('click',function(ev){
+ var t=ev.target;if(!t||!t.closest)return;
+ var a=t.closest('a[href*="wa.me"]');
+ if(a){gbTrack(/grupai|%D0%B3%D1%80%D1%83%D0%BF/i.test(a.getAttribute('href')||'')||a.classList.contains('wa-group')?'wa_group':'wa_msg');return}
+ if(t.closest('[onclick*="openBooking"]'))return gbTrack('book_open');
+ if(t.closest('#dmopen'))return gbTrack('places_open');
+ if(t.closest('#tqopen'))return gbTrack('tech_open');
+ if(t.closest('#lv'))return gbTrack('lang_lv');
+ if(t.closest('#ru'))return gbTrack('lang_ru');
+},true);
+})();
+</script>
 </body></html>
